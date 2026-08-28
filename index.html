@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  HOW TO PERSONALIZE THIS PAGE (search for these markers):
+
+  1. DIDU / "your idiot" -> already set as the nicknames used
+                         throughout. Find & replace either word if
+                         you want different nicknames.
+  2. COVER PHOTO         -> search "COVER PHOTO", the very first
+                         thing she sees — replace with a photo of
+                         the two of you. Clicking it opens the site.
+  3. LETTER TEXT         -> search "LETTER START" below, replace with your own words
+  4. TIMELINE ITEMS      -> search "TIMELINE START", edit the 5 milestone cards
+  5. PHOTOS + SONGS      -> search "PHOTO DATA" in the script at the
+                         bottom. Each of the 6 photos has a message
+                         and a song. Put your photo files and song
+                         files in the SAME folder as this HTML file,
+                         then update the "img" and "song" paths for
+                         each entry, e.g. img: "photo1.jpg",
+                         song: "song1.mp3". Any MP3 works — this file
+                         can't include real songs on its own since
+                         they're copyrighted, so add your own.
+  6. HIDDEN MESSAGE      -> search "HIDDEN MESSAGE", the note revealed after
+                         tying the rakhi animation
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sister — Happy Rakshabandhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #FBF6EF;
+    --card: #FFFDF8;
+    --maroon: #7C2A3A;
+    --maroon-deep: #5E1F2C;
+    --rose: #CC8A8F;
+    --gold: #C7A15C;
+    --ink: #2E2420;
+    --ink-soft: #6B5D55;
+    --thread-width: 2px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--rose); color: var(--ivory); }
+
+  h1, h2, h3, .display{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--maroon-deep);
+    letter-spacing: 0.01em;
+  }
+
+  .eyebrow{
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .section{
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+  }
+
+  /* ---------- background texture ---------- */
+  .grain{
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- connecting thread between sections ---------- */
+  .thread-rule{
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .thread-rule svg{ width: 100%; height: 100%; overflow: visible; }
+  .thread-rule path{
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: var(--thread-width);
+    stroke-dasharray: 4 6;
+    opacity: 0.6;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem 1.5rem;
+  }
+
+  .hero .eyebrow{ margin-bottom: 1.2rem; }
+
+  .hero h1{
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.08;
+    max-width: 15ch;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--maroon);
+  }
+
+  .hero p.sub{
+    margin-top: 1.4rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    max-width: 40ch;
+    line-height: 1.7;
+  }
+
+  /* animated rakhi thread — signature element */
+  .rakhi-stage{
+    width: min(280px, 60vw);
+    height: 180px;
+    margin: 2.8rem auto 0;
+  }
+  .rakhi-stage svg{ width: 100%; height: 100%; overflow: visible; }
+  .thread-path{
+    fill: none;
+    stroke: var(--maroon);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: draw-thread 2.6s 0.4s ease-out forwards;
+  }
+  .thread-knot{
+    fill: var(--gold);
+    opacity: 0;
+    transform-origin: center;
+    animation: pop-knot 0.6s 2.6s ease-out forwards;
+  }
+  @keyframes draw-thread{ to{ stroke-dashoffset: 0; } }
+  @keyframes pop-knot{
+    0%{ opacity: 0; transform: scale(0.2); }
+    70%{ opacity: 1; transform: scale(1.15); }
+    100%{ opacity: 1; transform: scale(1); }
+  }
+
+  .scroll-hint{
+    position: absolute;
+    bottom: 2.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.6;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform: translate(-50%, 0); }
+    50%{ transform: translate(-50%, 8px); }
+  }
+
+  /* ============ REVEAL ON SCROLL ============ */
+  .reveal{
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============ LETTER ============ */
+  .letter-card{
+    background: var(--card);
+    border-radius: 4px;
+    padding: clamp(2rem, 6vw, 4rem);
+    box-shadow: 0 24px 60px -30px rgba(94, 31, 44, 0.25);
+    position: relative;
+    border-top: 1px solid rgba(199,161,92,0.35);
+  }
+  .letter-card::before{
+    content: '';
+    position: absolute;
+    top: -1px; left: 8%;
+    width: 84%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .letter-card h2{
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    margin-bottom: 1.6rem;
+  }
+  .letter-card p{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.28rem;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 1.3rem;
+  }
+  .letter-sign{
+    margin-top: 2.2rem;
+    font-style: italic;
+    color: var(--maroon);
+    font-size: 1.4rem !important;
+  }
+
+  /* ============ GALLERY ============ */
+  .gallery-head{ text-align: center; margin-bottom: 3rem; }
+  .gallery-head h2{ font-size: clamp(1.8rem, 4vw, 2.4rem); margin-top: 0.6rem; }
+
+  .gallery-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem 1.3rem;
+  }
+  .photo-frame{
+    background: var(--card);
+    padding: 0.9rem 0.9rem 2.2rem;
+    box-shadow: 0 18px 34px -20px rgba(46,36,32,0.35);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+  }
+  .photo-frame:nth-child(odd){ transform: rotate(-2.2deg); }
+  .photo-frame:nth-child(even){ transform: rotate(2deg); }
+  .photo-frame:hover{
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+    box-shadow: 0 26px 46px -20px rgba(46,36,32,0.45);
+    z-index: 2;
+  }
+  .photo-placeholder{
+    aspect-ratio: 4/5;
+    width: 100%;
+    background:
+      linear-gradient(135deg, rgba(124,42,58,0.12), rgba(199,161,92,0.18));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--maroon);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+    padding: 1rem;
+  }
+  .photo-caption{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    text-align: center;
+    margin-top: 0.7rem;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  @media (max-width: 640px){
+    .gallery-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline-head{ text-align: center; margin-bottom: 3.4rem; }
+  .timeline{
+    position: relative;
+    padding-left: 2.4rem;
+  }
+  .timeline::before{
+    content: '';
+    position: absolute;
+    left: 5px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom, var(--gold) 0, var(--gold) 6px, transparent 6px, transparent 11px
+    );
+  }
+  .tl-item{
+    position: relative;
+    padding-bottom: 2.6rem;
+  }
+  .tl-item:last-child{ padding-bottom: 0; }
+  .tl-item::before{
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 5px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--maroon);
+    box-shadow: 0 0 0 4px var(--ivory);
+  }
+  .tl-item .tl-tag{
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .tl-item h3{
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .tl-item p{
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    max-width: 52ch;
+  }
+
+  /* ============ INTERACTIVE SURPRISE ============ */
+  .surprise{
+    text-align: center;
+  }
+  .surprise-head{ margin-bottom: 2.4rem; }
+
+  .wrist-stage{
+    width: min(320px, 78vw);
+    height: 260px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .wrist-stage svg{ width: 100%; height: 100%; }
+
+  .band-thread{
+    fill: none;
+    stroke: var(--maroon);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 340;
+    stroke-dashoffset: 340;
+    transition: stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1);
+  }
+  .band-thread.tied{ stroke-dashoffset: 0; }
+
+  .band-bow{
+    opacity: 0;
+    transform: scale(0.3);
+    transform-origin: 160px 130px;
+    transition: opacity 0.5s ease 1.3s, transform 0.5s cubic-bezier(.34,1.56,.64,1) 1.3s;
+  }
+  .band-bow.tied{ opacity: 1; transform: scale(1); }
+
+  .tie-btn{
+    margin-top: 2rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--maroon);
+    color: var(--ivory);
+    border: none;
+    padding: 1rem 2.3rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .tie-btn:hover{ background: var(--maroon-deep); transform: translateY(-2px); }
+  .tie-btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 3px; }
+  .tie-btn[disabled]{ opacity: 0.5; cursor: default; transform: none; }
+
+  .hidden-note{
+    max-width: 46ch;
+    margin: 2.4rem auto 0;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+  }
+  .hidden-note.show{
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .hidden-note p{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--maroon-deep);
+  }
+
+  .petal{
+    position: fixed;
+    top: -20px;
+    width: 10px; height: 14px;
+    background: var(--rose);
+    border-radius: 60% 0 60% 0;
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 50;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    text-align: center;
+    padding: 5rem 1.5rem 4rem;
+  }
+  footer .display{
+    font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+    font-style: italic;
+  }
+  footer .from{
+    margin-top: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- decorative pink flowers ---------- */
+  .flower{
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+    animation: sway 7s ease-in-out infinite;
+  }
+  .flower svg{ width: 100%; height: 100%; display: block; }
+  @keyframes sway{
+    0%, 100%{ transform: rotate(-6deg) translateY(0); }
+    50%{ transform: rotate(7deg) translateY(-8px); }
+  }
+
+  /* ============ PILOT / FAREWELL SECTION ============ */
+  .sky-section{ text-align: center; position: relative; }
+  .sky-head .eyebrow{ color: var(--rose); }
+  .sky-head h2{ font-size: clamp(1.8rem, 4vw, 2.5rem); margin-top: 0.6rem; }
+
+  .flight-stage{
+    width: min(520px, 90vw);
+    margin: 2.6rem auto 1rem;
+  }
+  .flight-stage svg{ width: 100%; height: auto; overflow: visible; }
+  .flight-line{
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-dasharray: 6 8;
+    opacity: 0.75;
+  }
+  .flight-plane{
+    animation: fly 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes fly{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-6px); }
+  }
+
+  .miss-card{
+    background: var(--card);
+    border-radius: 4px;
+    padding: clamp(1.8rem, 5vw, 3rem);
+    box-shadow: 0 24px 60px -32px rgba(94, 31, 44, 0.25);
+    max-width: 620px;
+    margin: 1.6rem auto 0;
+    text-align: left;
+    position: relative;
+    border-top: 1px solid rgba(199,161,92,0.35);
+  }
+  .miss-card p{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 1.1rem;
+  }
+  .miss-card p:last-child{ margin-bottom: 0; }
+  .miss-card .letter-sign{
+    font-style: italic;
+    color: var(--maroon);
+    font-size: 1.25rem;
+    margin-top: 0.6rem;
+  }
+
+  /* ============ COVER SCREEN ============ */
+  .cover-screen{
+    position: fixed; inset: 0;
+    z-index: 500;
+    background: var(--ivory);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+  }
+  .cover-screen.hide{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .cover-screen .eyebrow{ margin-bottom: 1.1rem; }
+  .cover-photo{
+    width: min(260px, 62vw);
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 26px 60px -24px rgba(94,31,44,0.4);
+    border: 3px solid var(--card);
+    outline: 1px solid rgba(199,161,92,0.4);
+    outline-offset: 6px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: pulse-invite 2.6s ease-in-out infinite;
+  }
+  .cover-photo:hover{ transform: scale(1.04); box-shadow: 0 30px 70px -22px rgba(94,31,44,0.5); }
+  .cover-photo img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover-photo .photo-placeholder{ aspect-ratio: auto; width: 100%; height: 100%; }
+  @keyframes pulse-invite{
+    0%, 100%{ box-shadow: 0 26px 60px -24px rgba(94,31,44,0.4), 0 0 0 0 rgba(204,138,143,0.35); }
+    50%{ box-shadow: 0 26px 60px -24px rgba(94,31,44,0.4), 0 0 0 14px rgba(204,138,143,0); }
+  }
+  .cover-caption{
+    margin-top: 1.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+
+  /* ============ PHOTO MODAL ============ */
+  .photo-frame{ cursor: pointer; }
+  .play-badge{
+    position: absolute;
+    bottom: 0.6rem; right: 0.6rem;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: var(--ivory);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    box-shadow: 0 6px 14px -4px rgba(94,31,44,0.5);
+  }
+  .modal-overlay{
+    position: fixed; inset: 0;
+    z-index: 400;
+    background: rgba(46,36,32,0.72);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+  .modal-overlay.show{ opacity: 1; visibility: visible; }
+  .modal-card{
+    background: var(--card);
+    max-width: 440px;
+    width: 100%;
+    border-radius: 6px;
+    padding: 1.6rem 1.6rem 2rem;
+    position: relative;
+    text-align: center;
+    transform: scale(0.92);
+    transition: transform 0.4s ease;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .modal-overlay.show .modal-card{ transform: scale(1); }
+  .modal-close{
+    position: absolute;
+    top: 0.8rem; right: 0.9rem;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-photo{
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+  }
+  .modal-photo img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-photo .photo-placeholder{ aspect-ratio: auto; width: 100%; height: 100%; }
+  .modal-message{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--maroon-deep);
+    margin-bottom: 1.3rem;
+  }
+  .modal-audio{ width: 100%; }
+  .modal-song-label{
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ============ COVER SCREEN ============ -->
+<!-- COVER PHOTO — replace the photo-placeholder below with
+     <img src="us.jpg" alt="the two of us"> inside .cover-photo -->
+<div class="cover-screen" id="coverScreen">
+  <span class="eyebrow">A little something</span>
+<div class="cover-photo" id="coverPhotoBtn" role="button" tabindex="0" aria-label="Open the site">
+  <img src="didu.jpeg" alt="the two of us">
+</div>
+  <p class="cover-caption">tap our photo to open, DIDU</p>
+</div>
+
+<!-- ============ PHOTO MODAL ============ -->
+<div class="modal-overlay" id="photoModal">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-photo" id="modalPhoto"></div>
+    <p class="modal-message" id="modalMessage"></p>
+    <span class="modal-song-label" id="modalSongLabel"></span>
+    <audio class="modal-audio" id="modalAudio" controls></audio>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="flower" style="width:52px; height:52px; top:12%; left:8%; animation-delay:0s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#E7A8AE"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <div class="flower" style="width:34px; height:34px; top:22%; right:10%; animation-delay:1.4s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#CC8A8F"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <div class="flower" style="width:26px; height:26px; bottom:14%; left:14%; animation-delay:2.6s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#F0C6CB"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <div class="flower" style="width:40px; height:40px; bottom:10%; right:8%; animation-delay:0.8s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#E7A8AE"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <span class="eyebrow">Raksha Bandhan</span>
+  <h1>For the girl who has been<br><em>tying knots around my heart</em><br>since the beginning.</h1>
+  <p class="sub">A little corner of the internet, made just for you, DIDU — for every rakhi we've tied and every one still to come.</p>
+
+  <div class="rakhi-stage" aria-hidden="true">
+    <svg viewBox="0 0 280 180">
+      <path class="thread-path" d="M 20 90 C 60 20, 120 20, 140 90 C 160 160, 220 160, 260 90" />
+      <circle class="thread-knot" cx="140" cy="92" r="9" />
+    </svg>
+  </div>
+
+  <span class="scroll-hint">Scroll down ↓</span>
+</section>
+
+<div class="thread-rule" aria-hidden="true">
+  <svg viewBox="0 0 880 40" preserveAspectRatio="none"><path d="M0,20 L880,20" /></svg>
+</div>
+
+<!-- ============ LETTER ============ -->
+<section class="section">
+  <div class="letter-card reveal">
+    <div class="flower" style="width:30px; height:30px; top:-14px; right:6%; animation-delay:0.5s;" aria-hidden="true">
+      <svg viewBox="0 0 60 60"><g fill="#CC8A8F"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+    </div>
+    <span class="eyebrow">A letter, just for you</span>
+    <h2>Dear DIDU,</h2>
+    <!-- LETTER START — replace the paragraphs below with your own words -->
+    <p>I don't say this nearly as often as I should, so I'm putting it somewhere you can come back to whenever you want: I'm endlessly grateful you're my sister.</p>
+    <p>You've been my first friend, my toughest critic, and my loudest cheerleader — sometimes all in the same conversation. Every rakhi you've tied has come with a promise, and every one I've tied back has meant it.</p>
+    <p>This year, instead of just a gift, I wanted to give you something that says all of this out loud. So — happy Rakshabandhan. Thank you for choosing me as your brother, every single year.</p>
+    <!-- LETTER END -->
+    <p class="letter-sign">— your idiot</p>
+  </div>
+</section>
+
+<div class="thread-rule" aria-hidden="true">
+  <svg viewBox="0 0 880 40" preserveAspectRatio="none"><path d="M0,20 L880,20" /></svg>
+</div>
+
+<!-- ============ GALLERY ============ -->
+<section class="section">
+  <div class="gallery-head reveal" style="position:relative;">
+    <div class="flower" style="width:28px; height:28px; top:-10px; left:38%; animation-delay:1.1s;" aria-hidden="true">
+      <svg viewBox="0 0 60 60"><g fill="#F0C6CB"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+    </div>
+    <span class="eyebrow">Memories</span>
+    <h2>Little moments, big memories</h2>
+  </div>
+  <div class="gallery-grid">
+    <!-- Each .photo-frame below is a placeholder. Replace the photo-placeholder div
+         with <img src="photo.jpg" alt="..."> inside the same wrapper.
+         Clicking a photo opens a modal with its message + song —
+         edit the PHOTO DATA array in the script at the bottom. -->
+    <div class="photo-frame reveal" data-index="0" role="button" tabindex="0" aria-label="Open photo 1 with song">
+      <img src="1photo.jpg" alt="...">
+      <span class="play-badge">▶</span>
+      <p class="photo-caption">the beginning</p>
+    </div>
+    <div class="photo-frame reveal" data-index="1" role="button" tabindex="0" aria-label="Open photo 2 with song">
+      <img src="2photo.jpg" alt="...">
+      <span class="play-badge">▶</span>
+      <p class="photo-caption">Forever and Always</p>
+    </div>
+    <div class="photo-frame reveal" data-index="2" role="button" tabindex="0" aria-label="Open photo 3 with song">
+      <img src="3photo.jpg" alt="...">
+      <span class="play-badge">▶</span>
+      <p class="photo-caption">last rakhi</p>
+    </div>
+    <div class="photo-frame reveal" data-index="3" role="button" tabindex="0" aria-label="Open photo 4 with song">
+      <img src="4photo.jpg" alt="...">
+      <span class="play-badge">▶</span>
+      <p class="photo-caption">To my Beautiful</p>
+    </div>
+    <div class="photo-frame reveal" data-index="4" role="button" tabindex="0" aria-label="Open photo 5 with song">
+      <img src="5photo.jpg" alt="...">
+      <span class="play-badge">▶</span>
+      <p class="photo-caption">To my precieous gem </p>
+    </div>
+    <div class="photo-frame reveal" data-index="5" role="button" tabindex="0" aria-label="Open photo 6 with song">
+      <img src="6photo.jpg" alt="...">
+      <span class="play-badge">▶</span>
+      <p class="photo-caption">my pookie</p>
+    </div>
+  </div>
+</section>
+
+<div class="thread-rule" aria-hidden="true">
+  <svg viewBox="0 0 880 40" preserveAspectRatio="none"><path d="M0,20 L880,20" /></svg>
+</div>
+
+<!-- ============ TIMELINE ============ -->
+<section class="section">
+  <div class="timeline-head reveal">
+    <span class="eyebrow">Our story</span>
+    <h2>Thread by thread</h2>
+  </div>
+  <!-- TIMELINE START — edit the tags, titles and text to match your real story -->
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <span class="tl-tag">Where it started</span>
+      <h3>The first rakhi</h3>
+      <p>Neither of us remembers it clearly, but there's a photo somewhere of a rakhi far too big for a wrist far too small.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">The classic</span>
+      <h3>Every fight That i have had with you</h3>
+      <p>Apan pahila khup bhandaycho u used to be so annoyed by me but im glad apan ata ajun close aloy ekatra rahun rahun ani asach nehmi rahu</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">The turn</span>
+      <h3>When you became my personal  fixer</h3>
+      <p>you give me so many good tips on fashion my looks and on many other things and i am really thankful for them ur tips are always the best.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">Lately</span>
+      <h3>Different cities, same closeness</h3>
+      <p>Didu u are literally the best sister i could ever ask for i will always be thankful to have you in my life even if u go miles away i will always love u with all my heart and always be there for you.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">Today</span>
+      <h3>This website</h3>
+      <p>Which brings us here — a small, slightly overdue thank you for being exactly who you are.</p>
+    </div>
+  </div>
+  <!-- TIMELINE END -->
+</section>
+
+<div class="thread-rule" aria-hidden="true">
+  <svg viewBox="0 0 880 40" preserveAspectRatio="none"><path d="M0,20 L880,20" /></svg>
+</div>
+
+<!-- ============ PILOT / FAREWELL SECTION ============ -->
+<section class="section sky-section">
+  <div class="sky-head reveal" style="position:relative;">
+    <div class="flower" style="width:26px; height:26px; top:-8px; left:30%; animation-delay:0.3s;" aria-hidden="true">
+      <svg viewBox="0 0 60 60"><g fill="#E7A8AE"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+    </div>
+    <div class="flower" style="width:22px; height:22px; top:6px; right:26%; animation-delay:1.8s;" aria-hidden="true">
+      <svg viewBox="0 0 60 60"><g fill="#CC8A8F"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+    </div>
+    <span class="eyebrow">Wings are calling</span>
+    <h2>Soon, the sky's your runway</h2>
+  </div>
+
+  <div class="flight-stage reveal" aria-hidden="true">
+    <svg viewBox="0 0 520 120">
+      <path class="flight-line" d="M 20 90 C 150 30, 320 30, 470 60" />
+      <g class="flight-plane" transform="translate(470,60) rotate(-18)">
+        <path d="M0,0 L-26,-7 L-34,-2 L-14,4 L-22,14 L-30,14 L-18,20 L-2,16 L6,6 Z" fill="#7C2A3A" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="miss-card reveal">
+    
+    <p>We couldn't be prouder of you. And we're not going to pretend it won't feel strange around here without you — it will. We're going to miss you more than we'll probably admit out loud, DIDU.</p>
+    <p>But every take-off you make from here on, know there's a whole thread of people back home rooting for you to land exactly where you're meant to. Fly well. Come back often.</p>
+    <p class="letter-sign">— your idiot</p>
+  </div>
+</section>
+
+<div class="thread-rule" aria-hidden="true">
+  <svg viewBox="0 0 880 40" preserveAspectRatio="none"><path d="M0,20 L880,20" /></svg>
+</div>
+
+<!-- ============ INTERACTIVE SURPRISE ============ -->
+<section class="section surprise" style="position:relative;">
+  <div class="flower" style="width:32px; height:32px; top:0; left:6%; animation-delay:0.9s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#F0C6CB"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <div class="flower" style="width:24px; height:24px; top:4%; right:8%; animation-delay:2.2s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#E7A8AE"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <div class="surprise-head reveal">
+    <span class="eyebrow">One more thing</span>
+    <h2>Tie the rakhi, one last time</h2>
+  </div>
+
+  <div class="wrist-stage reveal" aria-hidden="true">
+    <svg viewBox="0 0 320 200">
+      <!-- wrist -->
+      <path d="M 70 140 Q 160 190 250 140 Q 250 90 160 90 Q 70 90 70 140 Z" fill="none" stroke="#D8C6B8" stroke-width="2" opacity="0.6"/>
+      <!-- thread wrapping -->
+      <path id="bandThread" class="band-thread" d="M 90 100 C 130 70, 190 70, 230 100 C 250 118, 250 145, 230 160 C 190 190, 130 190, 90 160 C 70 145, 70 118, 90 100" />
+      <!-- bow -->
+      <g class="band-bow" id="bandBow">
+        <circle cx="160" cy="130" r="10" fill="#C7A15C"/>
+        <path d="M160 130 C 140 110, 110 115, 108 132 C 106 148, 135 148, 160 130 Z" fill="#7C2A3A"/>
+        <path d="M160 130 C 180 110, 210 115, 212 132 C 214 148, 185 148, 160 130 Z" fill="#7C2A3A"/>
+      </g>
+    </svg>
+  </div>
+
+  <button class="tie-btn" id="tieBtn">Tie the rakhi</button>
+
+  <div class="hidden-note" id="hiddenNote">
+    <!-- HIDDEN MESSAGE — edit this final surprise note -->
+    <p>"Wherever you are, however far — this thread still holds. New country, new cockpit, new life — we'll miss you every single day, but we're cheering the loudest for you. Happy Rakshabandhan, DIDU. I love you more than I'll ever say out loud."</p>
+  </div>
+</section>
+
+<footer style="position:relative;">
+  <div class="flower" style="width:30px; height:30px; top:10px; left:32%; animation-delay:0.4s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#CC8A8F"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <div class="flower" style="width:24px; height:24px; top:16px; right:32%; animation-delay:1.6s;" aria-hidden="true">
+    <svg viewBox="0 0 60 60"><g fill="#E7A8AE"><ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="46" rx="9" ry="13"/><ellipse cx="14" cy="30" rx="13" ry="9"/><ellipse cx="46" cy="30" rx="13" ry="9"/></g><circle cx="30" cy="30" r="7" fill="#C7A15C"/></svg>
+  </div>
+  <p class="display reveal">Happy Rakshabandhan</p>
+  <p class="from reveal">made with love, by your idiot</p>
+</footer>
+
+<script>
+  // ---- cover screen ----
+  const coverScreen = document.getElementById('coverScreen');
+  const coverPhotoBtn = document.getElementById('coverPhotoBtn');
+  function openSite(){
+    coverScreen.classList.add('hide');
+    document.body.style.overflow = '';
+  }
+  document.body.style.overflow = 'hidden';
+  coverPhotoBtn.addEventListener('click', openSite);
+  coverPhotoBtn.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSite(); }
+  });
+
+  // ---- photo data: edit messages, images and songs here ----
+  // PHOTO DATA
+  // img/song paths are placeholders — put your files next to this HTML
+  // file and update the paths (e.g. "photo1.jpg", "song1.mp3").
+  const photoData = [
+  { img: "1photo.jpeg", message: "This is where it all started, DIDU. Look how small we were.", song: "song1.mp3", songLabel: "Tenu Sang Rakhna" }, 
+    { img: "2photo.jpeg", message: "Just know that i will always be there to protect you from any problem you are in i will always be there with you u are literally the best and most beautiful didi in the whole damn world.", song: "song2.mp3", songLabel: "Tere Paas Main" },
+    { img: "3photo.jpeg", message: "Last year's rakhi. You tied it too tight, as always.", song: "song3.mp3", songLabel: "Phoolon Ka Taron Ka" },
+    { img: "4photo.jpeg", message: "In so many things my interests align with you literally the most then with anyone else and i really love that u literally are the most gorgeous girl and always remember that.", song: "song4.mp3", songLabel: "Tula Japnar Aahe " },
+    { img: "5photo.jpeg", message: "Even if ata mayank nasla gifts sathi tari i have tried my best to make u feel he’s here with you and i will always be there to make u feel loved cause u literally are like a gem to me.", song: "song6.mp3", songLabel: "For A Reason" },
+    { img: "6photo.jpeg",message: "Proud of you, always.", song: "song5.mp3", songLabel: "AARZU " },
+  ];
+
+  // ---- photo modal ----
+  const photoModal = document.getElementById('photoModal');
+  const modalPhoto = document.getElementById('modalPhoto');
+  const modalMessage = document.getElementById('modalMessage');
+  const modalAudio = document.getElementById('modalAudio');
+  const modalSongLabel = document.getElementById('modalSongLabel');
+  const modalClose = document.getElementById('modalClose');
+
+  function openPhotoModal(index){
+    const data = photoData[index];
+    if(!data) return;
+
+    modalPhoto.innerHTML = data.img
+      ? `<img src="${data.img}" alt="">`
+      : `<div class="photo-placeholder">Add this photo's image path in PHOTO DATA</div>`;
+
+    modalMessage.textContent = data.message;
+    modalSongLabel.textContent = data.songLabel || '';
+
+    if(data.song){
+      modalAudio.src = data.song;
+      modalAudio.style.display = '';
+      modalAudio.play().catch(() => { /* autoplay may be blocked; controls still work */ });
+    }else{
+      modalAudio.removeAttribute('src');
+      modalAudio.style.display = 'none';
+    }
+
+    photoModal.classList.add('show');
+  }
+
+  function closePhotoModal(){
+    photoModal.classList.remove('show');
+    modalAudio.pause();
+  }
+
+  document.querySelectorAll('.photo-frame').forEach(frame => {
+    const idx = parseInt(frame.getAttribute('data-index'), 10);
+    frame.addEventListener('click', () => openPhotoModal(idx));
+    frame.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPhotoModal(idx); }
+    });
+  });
+
+  modalClose.addEventListener('click', closePhotoModal);
+  photoModal.addEventListener('click', (e) => {
+    if(e.target === photoModal) closePhotoModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') closePhotoModal();
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // tie the rakhi interaction
+  const tieBtn = document.getElementById('tieBtn');
+  const bandThread = document.getElementById('bandThread');
+  const bandBow = document.getElementById('bandBow');
+  const hiddenNote = document.getElementById('hiddenNote');
+
+  function spawnPetals(){
+    const colors = ['#E7A8AE', '#CC8A8F', '#F0C6CB', '#F0C6CB', '#C7A15C'];
+    for(let i = 0; i < 26; i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (2.6 + Math.random() * 2) + 's';
+      p.style.animationDelay = (Math.random() * 0.6) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 5000);
+    }
+  }
+
+  tieBtn.addEventListener('click', () => {
+    bandThread.classList.add('tied');
+    bandBow.classList.add('tied');
+    tieBtn.setAttribute('disabled', 'true');
+    tieBtn.textContent = 'Tied, with love';
+    spawnPetals();
+    setTimeout(() => hiddenNote.classList.add('show'), 1400);
+  });
+</script>
+
+</body>
+</html>
